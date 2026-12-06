@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mahila Parlour — Modern Ladies Salon &amp; Bridal Studio | Kumbakonam</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta
     name="description"
     content="Mahila Parlour is a calm, ladies-only beauty salon and bridal studio in Kumbakonam offering hair care, botanical facials, saree draping, and bridal makeup with clear pricing."
@@ -126,17 +127,32 @@
           </p>
         </header>
 
-        <div class="category-tabs" role="group" aria-label="Filter services by category">
-          <button class="tab-btn" type="button" data-filter="all" aria-pressed="true">All Services</button>
-          <button class="tab-btn" type="button" data-filter="hair" aria-pressed="false">Hair Care</button>
-          <button class="tab-btn" type="button" data-filter="skin" aria-pressed="false">Skin &amp; Facials</button>
-          <button class="tab-btn" type="button" data-filter="bridal" aria-pressed="false">Bridal &amp; Saree</button>
-          <button class="tab-btn" type="button" data-filter="nails" aria-pressed="false">Brows, Hands &amp; Feet</button>
+        <div class="services-toolbar">
+          <div class="category-tabs" role="group" aria-label="Filter services by category">
+            <button class="tab-btn" type="button" data-filter="all" aria-pressed="true">All Services</button>
+            <button class="tab-btn" type="button" data-filter="hair" aria-pressed="false">Hair Care</button>
+            <button class="tab-btn" type="button" data-filter="skin" aria-pressed="false">Skin &amp; Facials</button>
+            <button class="tab-btn" type="button" data-filter="bridal" aria-pressed="false">Bridal &amp; Saree</button>
+            <button class="tab-btn" type="button" data-filter="nails" aria-pressed="false">Brows, Hands &amp; Feet</button>
+          </div>
+
+          <div class="scroll-controls" aria-label="Scroll services">
+            <button class="scroll-btn" type="button" data-scroll="prev" aria-label="Scroll services left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button class="scroll-btn" type="button" data-scroll="next" aria-label="Scroll services right">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
         </div>
 
         <p id="services-filter-status" class="visually-hidden" aria-live="polite"></p>
 
-        <div class="services-grid">
+        <div class="services-grid" tabindex="0" role="region" aria-label="Salon services horizontal list">
           <!-- Hair Care -->
           <article class="service-card" data-category="hair">
             <div class="service-head">

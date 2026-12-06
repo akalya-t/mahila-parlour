@@ -566,11 +566,54 @@ textarea {
 /* ==========================================================================
    Services Menu & Filter Tabs
    ========================================================================== */
+.services-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1.75rem;
+}
+
 .category-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-block-end: 2rem;
+}
+
+.scroll-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.scroll-btn {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--brand-plum);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--duration) var(--ease-out),
+    color var(--duration) var(--ease-out),
+    border-color var(--duration) var(--ease-out),
+    opacity var(--duration) var(--ease-out);
+}
+
+.scroll-btn:hover:not(:disabled) {
+  background-color: var(--brand-plum);
+  border-color: var(--brand-plum);
+  color: #ffffff;
+}
+
+.scroll-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
 }
 
 .tab-btn {
@@ -600,12 +643,44 @@ textarea {
 }
 
 .services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  display: flex;
   gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  padding-block: 0.25rem 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(77, 31, 43, 0.35) rgba(77, 31, 43, 0.08);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .services-grid {
+    scroll-behavior: smooth;
+  }
+}
+
+.services-grid::-webkit-scrollbar {
+  height: 8px;
+}
+
+.services-grid::-webkit-scrollbar-track {
+  background: rgba(77, 31, 43, 0.08);
+  border-radius: var(--radius-pill);
+}
+
+.services-grid::-webkit-scrollbar-thumb {
+  background: rgba(77, 31, 43, 0.35);
+  border-radius: var(--radius-pill);
+}
+
+.services-grid::-webkit-scrollbar-thumb:hover {
+  background: rgba(77, 31, 43, 0.55);
 }
 
 .service-card {
+  flex: 0 0 clamp(17.5rem, 78vw, 21.5rem);
+  scroll-snap-align: start;
   display: grid;
   grid-template-rows: auto 1fr auto;
   gap: 0.75rem;

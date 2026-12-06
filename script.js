@@ -121,11 +121,65 @@
   }
 
   /* --------------------------------------------------------------------------
-     4. Services Category Filter
+     4. Services Category Filter & Horizontal Scroll Controls
      -------------------------------------------------------------------------- */
   const filterButtons = [...document.querySelectorAll('.tab-btn[data-filter]')];
   const serviceCards = [...document.querySelectorAll('.service-card[data-category]')];
+  const servicesTrack = document.querySelector('.services-grid');
+  const prevScrollBtn = document.querySelector('.scroll-btn[data-scroll="prev"]');
+  const nextScrollBtn = document.querySelector('.scroll-btn[data-scroll="next"]');
   const filterStatus = document.getElementById('services-filter-status');
+
+  const updateScrollButtons = () => {
+    if (!servicesTrack || !prevScrollBtn || !nextScrollBtn) return;
+    const maxScroll = Math.max(0, servicesTrack.scrollWidth - servicesTrack.clientWidth);
+    const atStart = servicesTrack.scrollLeft <= 2;
+    const atEnd = servicesTrack.scrollLeft >= maxScroll - 2;
+
+    const prevHadFocus = document.activeElement === prevScrollBtn;
+    const nextHadFocus = document.activeElement === nextScrollBtn;
+
+    prevScrollBtn.disabled = atStart;
+    nextScrollBtn.disabled = atEnd;
+
+    if (atStart && prevHadFocus && !nextScrollBtn.disabled) {
+      nextScrollBtn.focus();
+    } else if (atEnd && nextHadFocus && !prevScrollBtn.disabled) {
+      prevScrollBtn.focus();
+    }
+  };
+
+  if (servicesTrack && prevScrollBtn && nextScrollBtn) {
+    const scrollByCard = (direction) => {
+      const visibleCard = serviceCards.find((card) => !card.hidden);
+      const gap = parseFloat(getComputedStyle(servicesTrack).columnGap || '20') || 20;
+      const step = visibleCard ? visibleCard.offsetWidth + gap : 340;
+      servicesTrack.scrollBy({ left: direction * step });
+    };
+
+    prevScrollBtn.addEventListener('click', () => scrollByCard(-1));
+    nextScrollBtn.addEventListener('click', () => scrollByCard(1));
+
+    let scrollRaf;
+    servicesTrack.addEventListener(
+      'scroll',
+      () => {
+        cancelAnimationFrame(scrollRaf);
+        scrollRaf = requestAnimationFrame(updateScrollButtons);
+      },
+      { passive: true }
+    );
+
+    if ('onscrollend' in window) {
+      servicesTrack.addEventListener('scrollend', updateScrollButtons);
+    }
+
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(updateScrollButtons).observe(servicesTrack);
+    }
+
+    updateScrollButtons();
+  }
 
   if (filterButtons.length && serviceCards.length) {
     filterButtons.forEach((button) => {
@@ -139,6 +193,11 @@
           card.hidden = !matches;
           if (matches) visibleCount += 1;
         });
+
+        if (servicesTrack) {
+          servicesTrack.scrollTo({ left: 0, behavior: 'auto' });
+          requestAnimationFrame(updateScrollButtons);
+        }
 
         if (filterStatus) {
           filterStatus.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'service' : 'services'}.`;
