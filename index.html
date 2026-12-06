@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahila Parlour — Modern Ladies Salon &amp; Bridal Studio | Kumbakonam</title>
+  <meta
+    name="description"
+    content="Mahila Parlour is a calm, ladies-only beauty salon and bridal studio in Kumbakonam offering hair care, botanical facials, saree draping, and bridal makeup with clear pricing."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="#top" aria-label="Mahila Parlour Home">
+        <span class="logo-mark" aria-hidden="true">M</span>
+        <span class="logo-text">
+          <span class="logo-title">Mahila Parlour</span>
+          <span class="logo-sub">Kumbakonam</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#bridal">Bridal &amp; Rituals</a></li>
+          <li><a href="#about">Why Us</a></li>
+        </ul>
+
+        <button class="btn btn-primary btn-sm" type="button" data-open-booking>
+          Book Visit
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Ladies-Only Salon · Kumbakonam</span>
+          <h1>Calm, modern beauty care rooted in tradition.</h1>
+          <p class="hero-lead">
+            Thoughtful hair styling, gentle botanical facials, and Kumbakonam bridal artistry—delivered
+            in a quiet, hygiene-first studio with clear upfront pricing.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" data-open-booking>
+              Book an Appointment
+            </button>
+            <a class="btn btn-secondary" href="#services">
+              Explore Service Menu
+            </a>
+          </div>
+
+          <div class="hero-facts" aria-label="Studio Quick Facts">
+            <div>
+              <span class="hero-fact-label">Location</span>
+              <span class="hero-fact-value">TSR Big Street, Kumbakonam</span>
+            </div>
+            <div>
+              <span class="hero-fact-label">Hours</span>
+              <span class="hero-fact-value">Tue – Sun · 9:30 AM – 8:00 PM</span>
+            </div>
+            <div>
+              <span class="hero-fact-label">Sanctuary</span>
+              <span class="hero-fact-value">100% Ladies-Only Studio</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img
+              src="assets/hero-salon.jpg"
+              alt="Sunlit interior of Mahila Parlour in Kumbakonam featuring arched wooden mirrors, linen drapery, greenery, and botanical skincare bottles on a travertine counter"
+              width="1376"
+              height="768"
+              fetchpriority="high"
+            >
+          </div>
+          <div class="hero-badge">
+            <span class="hero-badge-title">Sterilised &amp; Gentle Care</span>
+            <span class="hero-badge-sub">Single-use kits &amp; dermatologically tested formulas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Menu -->
+    <section id="services" class="section section-soft" aria-labelledby="services-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow">Transparent Service Menu</span>
+          <h2 id="services-heading">Clear care, honest pricing.</h2>
+          <p>
+            Filter by category to view treatment durations and starting prices. Every visit begins
+            with a quick, no-pressure consultation.
+          </p>
+        </header>
+
+        <div class="category-tabs" role="group" aria-label="Filter services by category">
+          <button class="tab-btn" type="button" data-filter="all" aria-pressed="true">All Services</button>
+          <button class="tab-btn" type="button" data-filter="hair" aria-pressed="false">Hair Care</button>
+          <button class="tab-btn" type="button" data-filter="skin" aria-pressed="false">Skin &amp; Facials</button>
+          <button class="tab-btn" type="button" data-filter="bridal" aria-pressed="false">Bridal &amp; Saree</button>
+          <button class="tab-btn" type="button" data-filter="nails" aria-pressed="false">Brows, Hands &amp; Feet</button>
+        </div>
+
+        <p id="services-filter-status" class="visually-hidden" aria-live="polite"></p>
+
+        <div class="services-grid">
+          <!-- Hair Care -->
+          <article class="service-card" data-category="hair">
+            <div class="service-head">
+              <h3>Precision Haircut &amp; Wash</h3>
+              <span class="service-price">₹550</span>
+            </div>
+            <p class="service-desc">Tailored cut for your hair texture, gentle sulfate-free wash, and natural finish.</p>
+            <footer class="service-footer">
+              <span class="service-meta">45 min</span>
+              <button class="service-book-link" type="button" data-open-booking data-service="Precision Haircut & Wash">Book</button>
+            </footer>
+          </article>
+
+          <article class="service-card" data-category="hair">
+            <div class="service-head">
+              <h3>Herbal Oil &amp; Steam Ritual</h3>
+              <span class="service-price">₹700</span>
+            </div>
+            <p class="service-desc">Warm hibiscus and bhringraj scalp massage followed by calming herbal mist.</p>
+            <footer class="service-footer">
+              <span class="service-meta">40 min</span>
+              <button class="service-book-link" type="button" data-open-booking data-service="Herbal Oil & Steam Ritual">Book</button>
+            </footer>
+          </article>
+
+          <article class="service-card" data-category="hair">
+            <div class="service-head">
+              <h3>Signature Blow-Dry &amp; Styling</h3>
+              <span class="service-price">₹600</span>
+            </div>
+            <p class="service-desc">Frizz-free volume, soft waves, or sleek finishing ideal for family occasions.</p>
+            <footer class="service-footer">
+              <span class="service-meta">35 min</span>
+              <button class="service-book-link" type="button" data-open-booking data-service="Signature Blow-Dry & Styling">Book</button>
+            </footer>
+          </article>
+
+          <!-- Skin & Facials -->
+          <article class="service-card" data-category="skin">
+            <div class="service-head">
+              <h3>Saffron &amp; Sandalwood Glow Facial</h3>
+              <span class="service-price">₹1,450</span>
+            </div>
+            <p class="service-desc">Restorative brightening facial with pure sandalwood, saffron elixir, and lymphatic massage.</p>
+            <footer class="service-footer">
+              <span class="service-meta">60 min</span>
+              <button class="service-book-link" type="button" data-open-booking data-service="Saffron & Sandalwood Glow Facial">Book</button>
+            </footer>
+          </article>
+
+          <article class="service-card" data-category="skin">
+            <div class="service-head">
+              <h3>Hydrating Rosewater Clean-Up</h3>
+              <span class="service-price">₹850</span>
+            </div>
+            <p class="service-desc">Gentle pore cleansing, mild exfoliation, and soothing rosewater mask for sensitive skin.</p>
+            <footer class="service-footer">
+              <span class="service-meta">35 min</span>
+              <button class="service-book-link" type="button" data-open-booking data-service="Hydrating Rosewater Clean-Up">Book</button>
+            </footer>
+          </article>
+
+          <article class="service-card" data-category="skin">
+            <div class="service-head">
+              <h3>De-Tan &amp; Brightening Ritual</h3>
+              <span class="service-price">₹1,100</span>
+            </div>
+            <p class="service-desc">Even-tone botanical pack that lifts sun dullness without harsh bleaching agents.</p>
+            <footer class="service-footer">
+              <span class="service-meta">45 min</span>
+              <button class="service-book-link" type="button" data-open-booking data-service="De-Tan & Brightening Ritual">Book</button>
+            </footer>
+          </article>
+
+          <!-- Bridal & Saree -->
+          <article class="service-card" data-category="bridal">
+            <div class="service-head">
+              <h3>Muhurtham Bridal Makeup &amp; Hair</h3>
+              <span class="service-price">₹14,500</span>
+            </div>
+            <p class="service-desc">Skin-like HD bridal finish, traditional jasmine jada styling, and Kanjivaram saree draping.</p>
+            <footer class="service-footer">
+              <span class="service-meta">3 hrs</span>
+              <button class="service-book-link" type="button" data-open-booking data-service="Muhurtham Bridal Makeup & Hair">Book</button>
+            </footer>
+          </article>
+
+          <article class="service-card" data-category="bridal">
+            <div class="service-head">
+              <h3>Silk Saree Draping &amp; Box Folding</h3>
+              <span class="service-price">₹950</span>
+            </div>
+            <p class="service-desc">Crisp pleats, secure pin placement, and custom pre-pleated box folding for easy wear.</p>
+            <footer class="service-footer">
+              <span class="service-meta">30 min</span>
+              <button class="service-book-link" type="button" data-open-booking data-service="Silk Saree Draping & Box Folding">Book</button>
+            </footer>
+          </article>
+
+          <article class="service-card" data-category="bridal">
+            <div class="service-head">
+              <h3>Reception &amp; Engagement Look</h3>
+              <span class="service-price">₹8,500</span>
+            </div>
+            <p class="service-desc">Soft luminous evening makeup, contemporary hair styling, and custom jewellery setting.</p>
+            <footer class="service-footer">
+              <span class="service-meta">2 hrs</span>
+              <button class="service-book-link" type="button" data-open-booking data-service="Reception & Engagement Look">Book</button>
+            </footer>
+          </article>
+
+          <!-- Brows, Hands & Feet -->
+          <article class="service-card" data-category="nails">
+            <div class="service-head">
+              <h3>Gentle Eyebrow &amp; Upper Lip</h3>
+              <span class="service-price">₹150</span>
+            </div>
+            <p class="service-desc">Clean natural arch shaping with fresh organic thread and cooling aloe gel finish.</p>
+            <footer class="service-footer">
+              <span class="service-meta">15 min</span>
+              <button class="service-book-link" type="button" data-open-booking data-service="Gentle Eyebrow & Upper Lip">Book</button>
+            </footer>
+          </article>
+
+          <article class="service-card" data-category="nails">
+            <div class="service-head">
+              <h3>Spa Manicure &amp; Nail Care</h3>
+              <span class="service-price">₹650</span>
+            </div>
+            <p class="service-desc">Warm botanical soak, gentle cuticle care, exfoliation, hand massage, and neat polish.</p>
+            <footer class="service-footer">
+              <span class="service-meta">40 min</span>
+              <button class="service-book-link" type="button" data-open-booking data-service="Spa Manicure & Nail Care">Book</button>
+            </footer>
+          </article>
+
+          <article class="service-card" data-category="nails">
+            <div class="service-head">
+              <h3>Herbal Soak Pedicure</h3>
+              <span class="service-price">₹850</span>
+            </div>
+            <p class="service-desc">Warm mineral foot soak, heel smoothing, relaxing calf massage, and clean nail finishing.</p>
+            <footer class="service-footer">
+              <span class="service-meta">50 min</span>
+              <button class="service-book-link" type="button" data-open-booking data-service="Herbal Soak Pedicure">Book</button>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Bridal & Botanical Rituals -->
+    <section id="bridal" class="section" aria-labelledby="bridal-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow">Signature Experiences</span>
+          <h2 id="bridal-heading">Crafted for Kumbakonam brides and everyday calm.</h2>
+          <p>
+            Whether preparing for a temple muhurtham or taking an unhurried hour for yourself, every
+            session is unhurried and deeply personal.
+          </p>
+        </header>
+
+        <div class="feature-stack">
+          <article class="feature-card">
+            <img
+              src="assets/bridal-artistry.jpg"
+              alt="South Indian bride in an ivory linen robe receiving fresh jasmine hair styling in warm salon daylight"
+              width="1200"
+              height="896"
+              loading="lazy"
+            >
+            <div class="feature-body">
+              <span class="eyebrow">Bridal Suite</span>
+              <h3>Muhurtham &amp; Bridal Artistry</h3>
+              <p>
+                Designed for natural photography and all-day comfort in Tamil Nadu weather—never
+                heavy, cakey, or overdone.
+              </p>
+              <ul class="check-list">
+                <li>
+                  <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.2 7.2a1 1 0 01-1.415 0l-3.6-3.6a1 1 0 111.414-1.42l2.893 2.894 6.493-6.494a1 1 0 011.415 0z" clip-rule="evenodd"></path>
+                  </svg>
+                  <span>Complimentary bridal look trial &amp; pre-bridal skin timeline</span>
+                </li>
+                <li>
+                  <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.2 7.2a1 1 0 01-1.415 0l-3.6-3.6a1 1 0 111.414-1.42l2.893 2.894 6.493-6.494a1 1 0 011.415 0z" clip-rule="evenodd"></path>
+                  </svg>
+                  <span>Fresh jasmine floral jada weaving &amp; temple jewellery pinning</span>
+                </li>
+                <li>
+                  <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.2 7.2a1 1 0 01-1.415 0l-3.6-3.6a1 1 0 111.414-1.42l2.893 2.894 6.493-6.494a1 1 0 011.415 0z" clip-rule="evenodd"></path>
+                  </svg>
+                  <span>Early-morning studio or Kumbakonam venue dressing available</span>
+                </li>
+              </ul>
+              <button class="btn btn-primary" type="button" data-open-booking data-service="Muhurtham Bridal Makeup & Hair">
+                Request Bridal Consultation
+              </button>
+            </div>
+          </article>
+
+          <article class="feature-card is-reversed">
+            <img
+              src="assets/skin-ritual.jpg"
+              alt="Ceramic bowls with sandalwood paste and saffron threads, amber botanical oil bottles, and steamed cotton towels on a travertine tray"
+              width="1200"
+              height="896"
+              loading="lazy"
+            >
+            <div class="feature-body">
+              <span class="eyebrow">Botanical Skincare</span>
+              <h3>Sandalwood, Saffron &amp; Gentle Formulas</h3>
+              <p>
+                We pair time-tested South Indian botanicals with clean, dermatologist-approved actives
+                for radiant skin without irritation.
+              </p>
+              <ul class="check-list">
+                <li>
+                  <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.2 7.2a1 1 0 01-1.415 0l-3.6-3.6a1 1 0 111.414-1.42l2.893 2.894 6.493-6.494a1 1 0 011.415 0z" clip-rule="evenodd"></path>
+                  </svg>
+                  <span>Zero harsh ammonia bleaches or abrasive scrubs</span>
+                </li>
+                <li>
+                  <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.2 7.2a1 1 0 01-1.415 0l-3.6-3.6a1 1 0 111.414-1.42l2.893 2.894 6.493-6.494a1 1 0 011.415 0z" clip-rule="evenodd"></path>
+                  </svg>
+                  <span>Steamed cotton towels and fresh single-use sponges for every guest</span>
+                </li>
+                <li>
+                  <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.2 7.2a1 1 0 01-1.415 0l-3.6-3.6a1 1 0 111.414-1.42l2.893 2.894 6.493-6.494a1 1 0 011.415 0z" clip-rule="evenodd"></path>
+                  </svg>
+                  <span>Calm private facial rooms with soft natural daylight</span>
+                </li>
+              </ul>
+              <button class="btn btn-secondary" type="button" data-open-booking data-service="Saffron & Sandalwood Glow Facial">
+                Book a Skin Ritual
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Mahila Parlour -->
+    <section id="about" class="section section-soft" aria-labelledby="about-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow">Our Promise</span>
+          <h2 id="about-heading">Simple standards we never compromise on.</h2>
+          <p>
+            A neighbourhood parlour in Kumbakonam designed to feel peaceful, trustworthy, and clear
+            from the moment you step in.
+          </p>
+        </header>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-num" aria-hidden="true">01</span>
+            <h3>100% Ladies-Only Privacy</h3>
+            <p>
+              Thoughtfully partitioned treatment rooms and an all-women team of trained stylists and
+              aestheticians so you can relax completely.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-num" aria-hidden="true">02</span>
+            <h3>Hospital-Grade Hygiene</h3>
+            <p>
+              Combs, shears, and manicure tools are UV-sterilised between every guest, paired with
+              fresh linens and single-use waxing and facial kits.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-num" aria-hidden="true">03</span>
+            <h3>Zero Surprise Billing</h3>
+            <p>
+              We explain exact pricing and timing before starting any service. No pushy upselling—just
+              honest guidance suited to your hair and skin.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit Us & Book Appointment -->
+    <section id="visit" class="section" aria-labelledby="visit-heading">
+      <div class="container visit-grid">
+        <div class="visit-card">
+          <div>
+            <span class="eyebrow">Visit Mahila Parlour</span>
+            <h2 id="visit-heading" style="font-size: clamp(1.9rem, 3.5vw, 2.5rem); margin-top: 0.4rem;">
+              Find us in Kumbakonam.
+            </h2>
+          </div>
+
+          <dl class="info-list">
+            <div>
+              <dt>Studio Address (Imaginary)</dt>
+              <dd>
+                <strong>Mahila Parlour</strong><br>
+                No. 42, TSR Big Street,<br>
+                Near Adi Kumbeswarar Temple Arch,<br>
+                Kumbakonam, Thanjavur District,<br>
+                Tamil Nadu – 612001
+              </dd>
+            </div>
+
+            <div>
+              <dt>Opening Hours</dt>
+              <dd>
+                Tuesday – Sunday: 9:30 AM – 8:00 PM<br>
+                Monday: Weekly Holiday (Bridal bookings by prior schedule)
+              </dd>
+            </div>
+
+            <div>
+              <dt>Studio Desk</dt>
+              <dd>
+                Phone: <a href="tel:+919842104582">+91 98421 04582</a><br>
+                Email: <a href="mailto:hello@mahilaparlour.example">hello@mahilaparlour.example</a>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="landmark-box">
+            <span class="landmark-title">Easy Landmark</span>
+            <p class="landmark-copy">
+              3 minutes walk from Mahamaham Tank North Bank and two doors from the TSR Big Street silk
+              bazaar junction. Two-wheeler and car parking available along the street.
+            </p>
+          </div>
+
+          <div>
+            <button id="copy-address-btn" class="btn btn-secondary btn-sm" type="button">
+              Copy Kumbakonam Address
+            </button>
+            <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div id="book" class="booking-card">
+          <h3>Request an Appointment</h3>
+          <p class="booking-sub">
+            Reserve a calm slot ahead of your visit. Walk-ins are also welcome Tuesday through Sunday.
+          </p>
+
+          <form id="inline-booking-form" class="booking-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="inline-name">Your Name</label>
+                <span id="inline-name-hint" class="hint">Full name for the appointment register</span>
+                <input
+                  id="inline-name"
+                  name="name"
+                  type="text"
+                  required
+                  minlength="2"
+                  autocomplete="name"
+                  aria-describedby="inline-name-hint"
+                  data-error="inline-name-error"
+                >
+                <div id="inline-name-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Please enter your name (at least 2 characters).
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="inline-phone">Mobile Number</label>
+                <span id="inline-phone-hint" class="hint">Format: 98421 04582 (10 digits)</span>
+                <input
+                  id="inline-phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  pattern="[0-9+\-\s]{10,15}"
+                  autocomplete="tel"
+                  aria-describedby="inline-phone-hint"
+                  data-error="inline-phone-error"
+                >
+                <div id="inline-phone-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Enter a valid 10-digit mobile number.
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inline-service">Service</label>
+              <span id="inline-service-hint" class="hint">Choose your primary treatment or bridal consultation</span>
+              <select
+                id="inline-service"
+                name="service"
+                required
+                aria-describedby="inline-service-hint"
+                data-error="inline-service-error"
+              >
+                <option value="">Select a service...</option>
+                <option value="Precision Haircut & Wash">Precision Haircut &amp; Wash (₹550)</option>
+                <option value="Herbal Oil & Steam Ritual">Herbal Oil &amp; Steam Ritual (₹700)</option>
+                <option value="Signature Blow-Dry & Styling">Signature Blow-Dry &amp; Styling (₹600)</option>
+                <option value="Saffron & Sandalwood Glow Facial">Saffron &amp; Sandalwood Glow Facial (₹1,450)</option>
+                <option value="Hydrating Rosewater Clean-Up">Hydrating Rosewater Clean-Up (₹850)</option>
+                <option value="De-Tan & Brightening Ritual">De-Tan &amp; Brightening Ritual (₹1,100)</option>
+                <option value="Muhurtham Bridal Makeup & Hair">Muhurtham Bridal Makeup &amp; Hair (₹14,500)</option>
+                <option value="Silk Saree Draping & Box Folding">Silk Saree Draping &amp; Box Folding (₹950)</option>
+                <option value="Reception & Engagement Look">Reception &amp; Engagement Look (₹8,500)</option>
+                <option value="Gentle Eyebrow & Upper Lip">Gentle Eyebrow &amp; Upper Lip (₹150)</option>
+                <option value="Spa Manicure & Nail Care">Spa Manicure &amp; Nail Care (₹650)</option>
+                <option value="Herbal Soak Pedicure">Herbal Soak Pedicure (₹850)</option>
+              </select>
+              <div id="inline-service-error" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Please choose a service from the list.
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="inline-date">Preferred Date</label>
+                <span id="inline-date-hint" class="hint">Open Tuesday to Sunday</span>
+                <input
+                  id="inline-date"
+                  name="date"
+                  type="date"
+                  required
+                  aria-describedby="inline-date-hint"
+                  data-error="inline-date-error"
+                >
+                <div id="inline-date-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Please select a preferred date.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="inline-slot">Preferred Time</label>
+                <span id="inline-slot-hint" class="hint">Morning, afternoon, or evening</span>
+                <select
+                  id="inline-slot"
+                  name="slot"
+                  required
+                  aria-describedby="inline-slot-hint"
+                  data-error="inline-slot-error"
+                >
+                  <option value="">Choose a time window...</option>
+                  <option value="Morning (9:30 AM – 12:30 PM)">Morning (9:30 AM – 12:30 PM)</option>
+                  <option value="Afternoon (12:30 PM – 4:00 PM)">Afternoon (12:30 PM – 4:00 PM)</option>
+                  <option value="Evening (4:00 PM – 7:30 PM)">Evening (4:00 PM – 7:30 PM)</option>
+                </select>
+                <div id="inline-slot-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Please choose a preferred time window.
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inline-notes">Notes (Optional)</label>
+              <textarea
+                id="inline-notes"
+                name="notes"
+                rows="2"
+                placeholder="Mention bridal date, skin sensitivity, or preferred stylist..."
+              ></textarea>
+            </div>
+
+            <button class="btn btn-primary" type="submit">
+              Confirm Appointment Request
+            </button>
+          </form>
+
+          <div class="booking-confirmation" hidden tabindex="-1" role="status">
+            <h4>Appointment Request Received</h4>
+            <p class="confirmation-summary"></p>
+            <button class="btn btn-secondary btn-sm" type="button" data-book-another style="margin-top: 0.75rem;">
+              Book Another Slot
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick Booking Modal Dialog -->
+  <dialog id="booking-dialog" class="service-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <span class="eyebrow">Mahila Parlour · Kumbakonam</span>
+          <h3 id="dialog-title">Book Your Visit</h3>
+        </div>
+        <button class="dialog-close" type="button" data-close-booking aria-label="Close booking dialog">
+          &times;
+        </button>
+      </div>
+
+      <form id="modal-booking-form" class="booking-form" novalidate>
+        <div class="field">
+          <label for="modal-name">Your Name</label>
+          <input
+            id="modal-name"
+            name="name"
+            type="text"
+            required
+            minlength="2"
+            autocomplete="name"
+            data-error="modal-name-error"
+          >
+          <div id="modal-name-error" class="error-msg">
+            <span role="img" aria-label="Error">!</span> Please enter your name (at least 2 characters).
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="modal-phone">Mobile Number</label>
+          <span id="modal-phone-hint" class="hint">Format: 98421 04582 (10 digits)</span>
+          <input
+            id="modal-phone"
+            name="phone"
+            type="tel"
+            required
+            pattern="[0-9+\-\s]{10,15}"
+            autocomplete="tel"
+            aria-describedby="modal-phone-hint"
+            data-error="modal-phone-error"
+          >
+          <div id="modal-phone-error" class="error-msg">
+            <span role="img" aria-label="Error">!</span> Enter a valid 10-digit mobile number.
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="modal-service">Service</label>
+          <select id="modal-service" name="service" required data-error="modal-service-error">
+            <option value="">Select a service...</option>
+            <option value="Precision Haircut & Wash">Precision Haircut &amp; Wash (₹550)</option>
+            <option value="Herbal Oil & Steam Ritual">Herbal Oil &amp; Steam Ritual (₹700)</option>
+            <option value="Signature Blow-Dry & Styling">Signature Blow-Dry &amp; Styling (₹600)</option>
+            <option value="Saffron & Sandalwood Glow Facial">Saffron &amp; Sandalwood Glow Facial (₹1,450)</option>
+            <option value="Hydrating Rosewater Clean-Up">Hydrating Rosewater Clean-Up (₹850)</option>
+            <option value="De-Tan & Brightening Ritual">De-Tan &amp; Brightening Ritual (₹1,100)</option>
+            <option value="Muhurtham Bridal Makeup & Hair">Muhurtham Bridal Makeup &amp; Hair (₹14,500)</option>
+            <option value="Silk Saree Draping & Box Folding">Silk Saree Draping &amp; Box Folding (₹950)</option>
+            <option value="Reception & Engagement Look">Reception &amp; Engagement Look (₹8,500)</option>
+            <option value="Gentle Eyebrow & Upper Lip">Gentle Eyebrow &amp; Upper Lip (₹150)</option>
+            <option value="Spa Manicure & Nail Care">Spa Manicure &amp; Nail Care (₹650)</option>
+            <option value="Herbal Soak Pedicure">Herbal Soak Pedicure (₹850)</option>
+          </select>
+          <div id="modal-service-error" class="error-msg">
+            <span role="img" aria-label="Error">!</span> Please choose a service.
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="modal-date">Preferred Date</label>
+            <input id="modal-date" name="date" type="date" required data-error="modal-date-error">
+            <div id="modal-date-error" class="error-msg">
+              <span role="img" aria-label="Error">!</span> Please choose a date.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="modal-slot">Preferred Time</label>
+            <select id="modal-slot" name="slot" required data-error="modal-slot-error">
+              <option value="">Choose time...</option>
+              <option value="Morning (9:30 AM – 12:30 PM)">Morning (9:30 AM – 12:30 PM)</option>
+              <option value="Afternoon (12:30 PM – 4:00 PM)">Afternoon (12:30 PM – 4:00 PM)</option>
+              <option value="Evening (4:00 PM – 7:30 PM)">Evening (4:00 PM – 7:30 PM)</option>
+            </select>
+            <div id="modal-slot-error" class="error-msg">
+              <span role="img" aria-label="Error">!</span> Please choose a time window.
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+          Confirm Appointment Request
+        </button>
+      </form>
+
+      <div class="booking-confirmation" hidden tabindex="-1" role="status">
+        <h4>Appointment Request Received</h4>
+        <p class="confirmation-summary"></p>
+        <div style="display: flex; gap: 0.75rem; margin-top: 0.85rem;">
+          <button class="btn btn-secondary btn-sm" type="button" data-book-another>Book Another</button>
+          <button class="btn btn-primary btn-sm" type="button" data-close-booking>Done</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>Mahila Parlour</h2>
+          <p>
+            A ladies-only modern salon &amp; bridal studio in Kumbakonam dedicated to calm, hygienic,
+            and honest beauty care.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#services">Services &amp; Pricing</a></li>
+            <li><a href="#bridal">Bridal &amp; Rituals</a></li>
+            <li><a href="#about">Our Standards</a></li>
+            <li><a href="#visit">Visit &amp; Book</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Kumbakonam Studio</h3>
+          <ul class="footer-links">
+            <li>No. 42, TSR Big Street</li>
+            <li>Near Adi Kumbeswarar Temple Arch</li>
+            <li>Kumbakonam, TN – 612001</li>
+            <li>Tue – Sun · 9:30 AM – 8:00 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Mahila Parlour, Kumbakonam. All rights reserved.</span>
+        <span class="powered-by">
+          Powered by <a href="https://krayonagency.in" target="_blank" rel="noopener noreferrer">Krayon</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
